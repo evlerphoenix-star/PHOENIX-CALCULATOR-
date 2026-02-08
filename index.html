@@ -1,0 +1,1546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phoenix Disability Tax Credit Calculator | South Africa</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,700&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════
+   Phoenix Disability Tax Calculator
+   Style System — Blue / White / Grey
+   ═══════════════════════════════════════ */
+
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --blue-50: #EFF6FF;
+    --blue-100: #DBEAFE;
+    --blue-200: #BFDBFE;
+    --blue-300: #93C5FD;
+    --blue-400: #60A5FA;
+    --blue-500: #3B82F6;
+    --blue-600: #2563EB;
+    --blue-700: #1D4ED8;
+    --blue-800: #1E40AF;
+    --blue-900: #1E3A8A;
+
+    --grey-25: #FCFCFD;
+    --grey-50: #F8FAFC;
+    --grey-100: #F1F5F9;
+    --grey-200: #E2E8F0;
+    --grey-300: #CBD5E1;
+    --grey-400: #94A3B8;
+    --grey-500: #64748B;
+    --grey-600: #475569;
+    --grey-700: #334155;
+    --grey-800: #1E293B;
+    --grey-900: #0F172A;
+
+    --green-500: #22C55E;
+    --green-50: #F0FDF4;
+    --purple-500: #8B5CF6;
+    --purple-50: #F5F3FF;
+    --amber-500: #F59E0B;
+    --amber-50: #FFFBEB;
+    --teal-500: #14B8A6;
+    --teal-50: #F0FDFA;
+    --rose-500: #F43F5E;
+    --rose-50: #FFF1F2;
+
+    --bg: #F0F4F8;
+    --surface: #FFFFFF;
+    --text-primary: var(--grey-900);
+    --text-secondary: var(--grey-500);
+    --text-muted: var(--grey-400);
+    --border: var(--grey-200);
+    --border-light: var(--grey-100);
+    --accent: var(--blue-600);
+    --accent-light: var(--blue-50);
+    --accent-hover: var(--blue-700);
+
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --radius-xl: 20px;
+
+    --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+    --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+    --shadow-md: 0 4px 6px -1px rgba(15, 23, 42, 0.06), 0 2px 4px -2px rgba(15, 23, 42, 0.04);
+    --shadow-lg: 0 10px 15px -3px rgba(15, 23, 42, 0.06), 0 4px 6px -4px rgba(15, 23, 42, 0.04);
+    --shadow-xl: 0 20px 25px -5px rgba(15, 23, 42, 0.08), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
+    --shadow-blue: 0 4px 14px rgba(37, 99, 235, 0.2);
+
+    --font-display: 'Fraunces', Georgia, serif;
+    --font-body: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+    font-family: var(--font-body);
+    background: var(--bg);
+    color: var(--text-primary);
+    line-height: 1.6;
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+}
+
+.bg-grid {
+    position: fixed;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(37, 99, 235, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(37, 99, 235, 0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.bg-glow {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(120px);
+    pointer-events: none;
+    z-index: 0;
+}
+
+.bg-glow-1 {
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(37, 99, 235, 0.08), transparent 70%);
+    top: -200px;
+    right: -100px;
+}
+
+.bg-glow-2 {
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(59, 130, 246, 0.06), transparent 70%);
+    bottom: -100px;
+    left: -150px;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 32px 24px 48px;
+    position: relative;
+    z-index: 1;
+}
+
+/* Header */
+.header {
+    text-align: center;
+    margin-bottom: 48px;
+}
+
+.logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 28px;
+    padding: 8px 16px 8px 10px;
+    background: var(--surface);
+    border-radius: 100px;
+    border: 1px solid var(--border-light);
+    box-shadow: var(--shadow-sm);
+}
+
+.logo-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.logo-text {
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--grey-700);
+    letter-spacing: -0.01em;
+}
+
+.logo-highlight {
+    color: var(--blue-600);
+}
+
+.header-content {
+    max-width: 640px;
+    margin: 0 auto 24px;
+}
+
+.title {
+    font-family: var(--font-display);
+    font-size: clamp(28px, 5vw, 42px);
+    font-weight: 700;
+    color: var(--grey-900);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    margin-bottom: 14px;
+}
+
+.subtitle {
+    font-size: 16px;
+    color: var(--text-secondary);
+    line-height: 1.7;
+    max-width: 540px;
+    margin: 0 auto;
+}
+
+.tax-year-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px 8px 16px;
+    background: var(--blue-50);
+    border: 1px solid var(--blue-200);
+    border-radius: 100px;
+}
+
+.badge-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--blue-700);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+.badge-select {
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--blue-800);
+    background: var(--surface);
+    border: 1px solid var(--blue-200);
+    border-radius: 100px;
+    padding: 4px 12px;
+    cursor: pointer;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.badge-select:focus {
+    border-color: var(--blue-500);
+}
+
+/* Main Grid */
+.main-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    align-items: start;
+}
+
+@media (max-width: 860px) {
+    .main-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Section Labels */
+.section-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-muted);
+    margin-bottom: 20px;
+}
+
+.label-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--grey-300);
+}
+
+.label-dot-blue {
+    background: var(--blue-500);
+}
+
+/* Input Section */
+.input-section {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.input-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 22px 24px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    position: relative;
+}
+
+.input-card:hover {
+    border-color: var(--grey-300);
+    box-shadow: var(--shadow-sm);
+}
+
+.input-card:focus-within {
+    border-color: var(--blue-400);
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.highlight-card {
+    background: linear-gradient(135deg, var(--blue-50) 0%, var(--surface) 100%);
+    border-color: var(--blue-200);
+}
+
+.highlight-card:focus-within {
+    border-color: var(--blue-400);
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
+}
+
+.card-badge {
+    position: absolute;
+    top: -10px;
+    right: 20px;
+    background: var(--blue-600);
+    color: white;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 3px 10px;
+    border-radius: 100px;
+}
+
+.card-title {
+    font-family: var(--font-body);
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--grey-800);
+    margin-bottom: 4px;
+}
+
+.card-desc {
+    font-size: 13px;
+    color: var(--text-secondary);
+    line-height: 1.5;
+    margin-bottom: 14px;
+}
+
+/* Input Fields */
+.input-field {
+    display: flex;
+    align-items: center;
+    background: var(--grey-50);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 0 14px;
+    transition: border-color 0.2s, background 0.2s;
+    height: 48px;
+}
+
+.input-field:focus-within {
+    background: var(--surface);
+    border-color: var(--blue-500);
+}
+
+.currency-prefix {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--grey-400);
+    margin-right: 8px;
+    user-select: none;
+}
+
+.input-field input {
+    flex: 1;
+    border: none;
+    background: transparent;
+    font-family: var(--font-body);
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--grey-800);
+    outline: none;
+    min-width: 0;
+}
+
+.input-field input::placeholder {
+    color: var(--grey-300);
+    font-weight: 400;
+}
+
+.input-suffix {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-left: 4px;
+    white-space: nowrap;
+}
+
+/* Sub Input */
+.sub-input {
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border-light);
+}
+
+.sub-label {
+    display: block;
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin-bottom: 10px;
+}
+
+.counter-control {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    width: fit-content;
+}
+
+.counter-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--grey-50);
+    font-size: 18px;
+    color: var(--grey-600);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s;
+    font-family: var(--font-body);
+}
+
+.counter-btn:hover {
+    background: var(--blue-50);
+    border-color: var(--blue-300);
+    color: var(--blue-600);
+}
+
+.counter-btn:active {
+    transform: scale(0.95);
+}
+
+.counter-input {
+    width: 48px;
+    height: 36px;
+    text-align: center;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-family: var(--font-body);
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--grey-800);
+    background: var(--surface);
+    outline: none;
+    -moz-appearance: textfield;
+}
+
+.counter-input::-webkit-inner-spin-button,
+.counter-input::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+}
+
+/* Radio Group */
+.radio-group {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.radio-option {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    padding: 8px 14px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--grey-50);
+    transition: all 0.2s;
+}
+
+.radio-option:hover {
+    border-color: var(--grey-300);
+    background: var(--surface);
+}
+
+.radio-option.selected {
+    border-color: var(--blue-400);
+    background: var(--blue-50);
+}
+
+.radio-option input[type="radio"] {
+    display: none;
+}
+
+.radio-custom {
+    width: 16px;
+    height: 16px;
+    border: 2px solid var(--grey-300);
+    border-radius: 50%;
+    position: relative;
+    transition: all 0.2s;
+    flex-shrink: 0;
+}
+
+.radio-option.selected .radio-custom {
+    border-color: var(--blue-600);
+}
+
+.radio-option.selected .radio-custom::after {
+    content: '';
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--blue-600);
+}
+
+.radio-label {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--grey-700);
+}
+
+/* Calculate Button */
+.calculate-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    height: 52px;
+    background: var(--blue-600);
+    color: white;
+    border: none;
+    border-radius: var(--radius-md);
+    font-family: var(--font-body);
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: var(--shadow-blue);
+    margin-top: 4px;
+}
+
+.calculate-btn:hover {
+    background: var(--blue-700);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(37, 99, 235, 0.25);
+}
+
+.calculate-btn:active {
+    transform: translateY(0);
+}
+
+/* Results Section */
+.results-section {
+    position: sticky;
+    top: 24px;
+}
+
+@media (max-width: 860px) {
+    .results-section {
+        position: static;
+    }
+}
+
+/* Result Hero Card */
+.result-hero {
+    background: linear-gradient(135deg, var(--blue-700) 0%, var(--blue-600) 50%, var(--blue-500) 100%);
+    border-radius: var(--radius-xl);
+    padding: 36px 28px;
+    text-align: center;
+    margin-bottom: 16px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: var(--shadow-xl), 0 4px 20px rgba(37, 99, 235, 0.15);
+}
+
+.result-hero::before {
+    content: '';
+    position: absolute;
+    top: -60%;
+    left: -20%;
+    width: 140%;
+    height: 120%;
+    background: radial-gradient(ellipse, rgba(255,255,255,0.08), transparent 60%);
+    pointer-events: none;
+}
+
+.result-hero::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 200px;
+    height: 200px;
+    background: radial-gradient(circle, rgba(255,255,255,0.05), transparent 70%);
+    pointer-events: none;
+}
+
+.hero-label {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: rgba(255, 255, 255, 0.7);
+    margin-bottom: 10px;
+}
+
+.hero-amount {
+    font-family: var(--font-display);
+    font-size: clamp(32px, 6vw, 48px);
+    font-weight: 700;
+    color: white;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    margin-bottom: 8px;
+    position: relative;
+    z-index: 1;
+}
+
+.hero-sub {
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.6);
+    position: relative;
+    z-index: 1;
+}
+
+.hero-amount.positive { color: #86EFAC; }
+.hero-amount.zero { color: rgba(255, 255, 255, 0.5); }
+.hero-amount.negative { color: #FCA5A5; }
+
+/* Results Grid */
+.results-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+@media (max-width: 480px) {
+    .results-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.result-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 18px 18px 16px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    animation: fadeInUp 0.4s ease forwards;
+    opacity: 0;
+}
+
+.result-card:hover {
+    border-color: var(--grey-300);
+    box-shadow: var(--shadow-sm);
+}
+
+.result-card:nth-child(1) { animation-delay: 0.05s; }
+.result-card:nth-child(2) { animation-delay: 0.1s; }
+.result-card:nth-child(3) { animation-delay: 0.15s; }
+.result-card:nth-child(4) { animation-delay: 0.2s; }
+.result-card:nth-child(5) { animation-delay: 0.25s; }
+.result-card:nth-child(6) { animation-delay: 0.3s; }
+
+.rc-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 10px;
+}
+
+.rc-icon-green { background: var(--green-50); color: var(--green-500); }
+.rc-icon-blue { background: var(--blue-50); color: var(--blue-500); }
+.rc-icon-purple { background: var(--purple-50); color: var(--purple-500); }
+.rc-icon-amber { background: var(--amber-50); color: var(--amber-500); }
+.rc-icon-teal { background: var(--teal-50); color: var(--teal-500); }
+.rc-icon-rose { background: var(--rose-50); color: var(--rose-500); }
+
+.rc-label {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+    margin-bottom: 4px;
+}
+
+.rc-value {
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--grey-900);
+    letter-spacing: -0.01em;
+    margin-bottom: 4px;
+}
+
+.rc-desc {
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+/* Breakdown Panel */
+.breakdown-panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    margin-bottom: 16px;
+}
+
+.breakdown-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 14px 18px;
+    background: transparent;
+    border: none;
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--grey-700);
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.breakdown-toggle:hover { color: var(--blue-600); }
+
+.toggle-chevron { transition: transform 0.3s ease; }
+.breakdown-toggle.active .toggle-chevron { transform: rotate(180deg); }
+
+.breakdown-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease;
+}
+
+.breakdown-content.open { max-height: 1000px; }
+
+.breakdown-list { padding: 0 18px 18px; }
+
+.bd-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border-light);
+    font-size: 13px;
+}
+
+.bd-row:last-child { border-bottom: none; }
+.bd-row-label { color: var(--text-secondary); }
+
+.bd-row-value {
+    font-weight: 600;
+    color: var(--grey-800);
+    font-variant-numeric: tabular-nums;
+}
+
+.bd-row.bd-total {
+    border-top: 2px solid var(--blue-200);
+    border-bottom: none;
+    margin-top: 4px;
+    padding-top: 12px;
+}
+
+.bd-row.bd-total .bd-row-label { font-weight: 700; color: var(--grey-800); }
+.bd-row.bd-total .bd-row-value { font-weight: 700; color: var(--blue-600); font-size: 15px; }
+
+.bd-section-header {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+    padding: 14px 0 6px;
+    border-bottom: none;
+}
+
+/* Comparison Card */
+.comparison-card {
+    background: var(--surface);
+    border: 2px solid var(--blue-200);
+    border-radius: var(--radius-lg);
+    padding: 24px;
+    margin-bottom: 16px;
+    position: relative;
+    overflow: hidden;
+}
+
+.comparison-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--blue-500), var(--green-500));
+}
+
+.comparison-title {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--blue-600);
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.comparison-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+.comp-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border-light);
+}
+
+.comp-row:last-child {
+    border-bottom: none;
+}
+
+.comp-row-label {
+    font-size: 14px;
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+.comp-row-value {
+    font-family: var(--font-display);
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--grey-800);
+    font-variant-numeric: tabular-nums;
+}
+
+.comp-row-normal .comp-row-value {
+    color: var(--grey-500);
+}
+
+.comp-row-disabled .comp-row-value {
+    color: var(--blue-600);
+}
+
+.comp-row-diff {
+    background: linear-gradient(135deg, var(--green-50), rgba(34, 197, 94, 0.05));
+    margin: 4px -24px -24px -24px;
+    padding: 16px 24px;
+    border-top: 2px solid var(--green-500);
+    border-bottom: none;
+}
+
+.comp-row-diff .comp-row-label {
+    font-weight: 700;
+    color: var(--green-500);
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.comp-row-diff .comp-row-value {
+    color: var(--green-500);
+    font-size: 22px;
+}
+
+/* Disclaimer */
+.disclaimer {
+    display: flex;
+    gap: 10px;
+    padding: 16px 18px;
+    background: var(--grey-50);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-md);
+    align-items: flex-start;
+}
+
+.disclaimer svg { flex-shrink: 0; margin-top: 2px; color: var(--text-muted); }
+.disclaimer p { font-size: 12px; color: var(--text-secondary); line-height: 1.6; }
+.disclaimer strong { color: var(--grey-700); }
+
+/* Footer */
+.footer {
+    text-align: center;
+    padding: 32px 0 0;
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 860px) {
+    .container { padding: 20px 16px 40px; }
+    .header { margin-bottom: 36px; }
+    .radio-group { flex-direction: column; gap: 8px; }
+    .main-grid { gap: 40px; }
+}
+
+@media (max-width: 480px) {
+    .result-hero { padding: 28px 20px; }
+    .results-grid { gap: 10px; }
+    .result-card { padding: 14px; }
+    .rc-value { font-size: 18px; }
+}
+</style>
+</head>
+<body>
+    <div class="bg-grid"></div>
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <div class="logo-icon">
+                    <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                        <path d="M16 2L4 8v8c0 7.2 5.1 13.9 12 16 6.9-2.1 12-8.8 12-16V8L16 2z" fill="url(#shield-grad)" opacity="0.15"/>
+                        <path d="M16 2L4 8v8c0 7.2 5.1 13.9 12 16 6.9-2.1 12-8.8 12-16V8L16 2z" stroke="url(#shield-grad)" stroke-width="1.5" fill="none"/>
+                        <path d="M11 16l3 3 7-7" stroke="url(#shield-grad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                        <defs>
+                            <linearGradient id="shield-grad" x1="4" y1="2" x2="28" y2="26">
+                                <stop offset="0%" stop-color="#2563EB"/>
+                                <stop offset="100%" stop-color="#3B82F6"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+                <span class="logo-text">Phoenix <span class="logo-highlight">Disability Tax</span></span>
+            </div>
+            <div class="header-content">
+                <h1 class="title">Disability Tax Credit Calculator</h1>
+                <p class="subtitle">Calculate your potential SARS tax refund based on your disability-related medical expenses. Built for South African taxpayers claiming under the ITR-DD form.</p>
+            </div>
+            <div class="tax-year-badge">
+                <span class="badge-label">Tax Year</span>
+                <select id="taxYear" class="badge-select">
+                    <option value="2026">2026 (Mar 2025 – Feb 2026)</option>
+                    <option value="2025">2025 (Mar 2024 – Feb 2025)</option>
+                    <option value="2024">2024 (Mar 2023 – Feb 2024)</option>
+                </select>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-grid">
+            <!-- Input Section -->
+            <section class="input-section">
+                <div class="section-label">
+                    <span class="label-dot"></span>
+                    Your Details
+                </div>
+
+                <div class="input-card">
+                    <h3 class="card-title">Age Category</h3>
+                    <p class="card-desc">Your age affects your tax threshold and rebate amounts.</p>
+                    <div class="radio-group" id="ageGroup">
+                        <label class="radio-option selected" data-value="under65">
+                            <input type="radio" name="ageGroup" value="under65" checked>
+                            <span class="radio-custom"></span>
+                            <span class="radio-label">Under 65</span>
+                        </label>
+                        <label class="radio-option" data-value="65to74">
+                            <input type="radio" name="ageGroup" value="65to74">
+                            <span class="radio-custom"></span>
+                            <span class="radio-label">65 – 74</span>
+                        </label>
+                        <label class="radio-option" data-value="75plus">
+                            <input type="radio" name="ageGroup" value="75plus">
+                            <span class="radio-custom"></span>
+                            <span class="radio-label">75 and older</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="input-card">
+                    <h3 class="card-title">Annual Taxable Income</h3>
+                    <p class="card-desc">Your total taxable income before deductions (from your IRP5/IT3a).</p>
+                    <div class="input-field">
+                        <span class="currency-prefix">R</span>
+                        <input type="text" id="taxableIncome" placeholder="e.g. 350 000" inputmode="numeric">
+                    </div>
+                </div>
+
+                <div class="input-card">
+                    <h3 class="card-title">Tax Already Paid (PAYE)</h3>
+                    <p class="card-desc">Total PAYE or provisional tax you've already paid this tax year.</p>
+                    <div class="input-field">
+                        <span class="currency-prefix">R</span>
+                        <input type="text" id="taxPaid" placeholder="e.g. 45 000" inputmode="numeric">
+                    </div>
+                </div>
+
+                <div class="input-card">
+                    <h3 class="card-title">Total Annual Medical Aid Contributions</h3>
+                    <p class="card-desc">The total medical aid fees you personally paid for the full tax year (not paid by your employer). You can find this on your medical aid tax certificate.</p>
+                    <div class="input-field">
+                        <span class="currency-prefix">R</span>
+                        <input type="text" id="annualMedAid" placeholder="e.g. 42 000" inputmode="numeric">
+                        <span class="input-suffix">/ year</span>
+                    </div>
+                    <div class="sub-input">
+                        <label class="sub-label">Total members on your medical aid (including yourself)</label>
+                        <div class="counter-control">
+                            <button class="counter-btn" data-target="medaidMembers" data-action="decrease" type="button">−</button>
+                            <input type="number" id="medaidMembers" value="1" min="1" max="20" class="counter-input">
+                            <button class="counter-btn" data-target="medaidMembers" data-action="increase" type="button">+</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-label" style="margin-top: 8px;">
+                    <span class="label-dot label-dot-blue"></span>
+                    Medical &amp; Disability Expenses (SARS Codes)
+                </div>
+
+                <div class="input-card">
+                    <div class="card-badge" style="background: var(--grey-600);">Code 4020</div>
+                    <h3 class="card-title">Medical Aid Shortfalls</h3>
+                    <p class="card-desc">Total medical aid shortfalls paid by you — amounts your medical aid did not fully cover (e.g. co-payments, rate shortfalls, sub-limits exceeded). <strong>If you only had code 4020 expenses, type 1 in this field.</strong></p>
+                    <div class="input-field">
+                        <span class="currency-prefix">R</span>
+                        <input type="text" id="code4020" placeholder="e.g. 15 000" inputmode="numeric">
+                    </div>
+                </div>
+
+                <div class="input-card">
+                    <div class="card-badge" style="background: var(--grey-600);">Code 4034</div>
+                    <h3 class="card-title">Out-of-Pocket Medical Expenses</h3>
+                    <p class="card-desc">Total out-of-pocket medical expenses not claimed from any medical aid. These are expenses you paid entirely yourself (e.g. dentist, optometrist, scripts not submitted to medical aid).</p>
+                    <div class="input-field">
+                        <span class="currency-prefix">R</span>
+                        <input type="text" id="code4034" placeholder="e.g. 12 000" inputmode="numeric">
+                    </div>
+                </div>
+
+                <div class="input-card highlight-card">
+                    <div class="card-badge">Code 4023</div>
+                    <h3 class="card-title">Disability-Related Expenses</h3>
+                    <p class="card-desc">Total disability-related expenses not claimed from any medical aid. This includes travel to medical practitioners, home modifications, assistive devices, therapy, caregivers, and other ITR-DD qualifying expenses.</p>
+                    <div class="input-field">
+                        <span class="currency-prefix">R</span>
+                        <input type="text" id="code4023" placeholder="e.g. 85 000" inputmode="numeric">
+                    </div>
+                </div>
+
+                <button id="calculateBtn" class="calculate-btn" type="button">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <rect x="2" y="2" width="16" height="16" rx="3" stroke="currentColor" stroke-width="1.5"/>
+                        <path d="M6 6h8M6 10h8M6 14h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                    </svg>
+                    Calculate My Refund
+                </button>
+            </section>
+
+            <!-- Results Section -->
+            <section class="results-section" id="resultsSection">
+                <div class="section-label">
+                    <span class="label-dot label-dot-blue"></span>
+                    Your Results
+                </div>
+
+                <div class="result-hero" id="resultHero">
+                    <div class="hero-label">Estimated Tax Refund</div>
+                    <div class="hero-amount" id="refundAmount">R 0.00</div>
+                    <div class="hero-sub" id="refundNote">Enter your details and click "Calculate My Refund"</div>
+                </div>
+
+                <div class="results-grid">
+                    <div class="result-card">
+                        <div class="rc-icon rc-icon-green">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="7" stroke="currentColor" stroke-width="1.5"/><path d="M7 10l2 2 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </div>
+                        <div class="rc-label">Section 6A Medical Tax Credit</div>
+                        <div class="rc-value" id="section6A">R 0.00</div>
+                        <div class="rc-desc">Monthly medical aid fee credits</div>
+                    </div>
+
+                    <div class="result-card">
+                        <div class="rc-icon rc-icon-blue">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 3v14M3 10h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                        </div>
+                        <div class="rc-label">Section 6B Additional Credit</div>
+                        <div class="rc-value" id="section6B">R 0.00</div>
+                        <div class="rc-desc">Disability &amp; excess medical credits</div>
+                    </div>
+
+                    <div class="result-card">
+                        <div class="rc-icon rc-icon-purple">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 2L2 7v6l8 5 8-5V7l-8-5z" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>
+                        </div>
+                        <div class="rc-label">Total Medical Tax Credits</div>
+                        <div class="rc-value" id="totalCredits">R 0.00</div>
+                        <div class="rc-desc">Combined 6A + 6B credits</div>
+                    </div>
+
+                    <div class="result-card">
+                        <div class="rc-icon rc-icon-amber">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect x="3" y="8" width="14" height="9" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M6 8V5a4 4 0 018 0v3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                        </div>
+                        <div class="rc-label">Normal Tax Liability</div>
+                        <div class="rc-value" id="normalTax">R 0.00</div>
+                        <div class="rc-desc">Tax on income before credits</div>
+                    </div>
+
+                    <div class="result-card">
+                        <div class="rc-icon rc-icon-teal">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M3 17l4-6 3 3 4-5 3 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </div>
+                        <div class="rc-label">Tax After Credits</div>
+                        <div class="rc-value" id="taxAfterCredits">R 0.00</div>
+                        <div class="rc-desc">Your final tax liability</div>
+                    </div>
+
+                    <div class="result-card">
+                        <div class="rc-icon rc-icon-rose">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="7" stroke="currentColor" stroke-width="1.5"/><path d="M10 6v4l3 2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                        </div>
+                        <div class="rc-label">Effective Tax Rate</div>
+                        <div class="rc-value" id="effectiveRate">0.0%</div>
+                        <div class="rc-desc">After all credits applied</div>
+                    </div>
+                </div>
+
+                <div class="breakdown-panel" id="breakdownPanel">
+                    <button class="breakdown-toggle" id="breakdownToggle" type="button">
+                        <span>View Detailed Breakdown</span>
+                        <svg class="toggle-chevron" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </button>
+                    <div class="breakdown-content" id="breakdownContent">
+                        <div class="breakdown-list" id="breakdownList"></div>
+                    </div>
+                </div>
+
+                <!-- Comparison Card -->
+                <div class="comparison-card" id="comparisonCard">
+                    <div class="comparison-title">
+                        <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M9 1v16M1 9h16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M4 4l10 10M14 4L4 14" stroke="currentColor" stroke-width="1" stroke-linecap="round" opacity="0.3"/></svg>
+                        Why Claiming Disability Credits Matters
+                    </div>
+                    <div class="comparison-rows">
+                        <div class="comp-row comp-row-normal">
+                            <span class="comp-row-label">Refund WITHOUT disability claim</span>
+                            <span class="comp-row-value" id="normalRefund">R 0.00</span>
+                        </div>
+                        <div class="comp-row comp-row-disabled">
+                            <span class="comp-row-label">Refund WITH disability claim</span>
+                            <span class="comp-row-value" id="disabledRefund">R 0.00</span>
+                        </div>
+                        <div class="comp-row comp-row-diff">
+                            <span class="comp-row-label">Extra money in your pocket →</span>
+                            <span class="comp-row-value" id="refundDifference">R 0.00</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="disclaimer">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1"/><path d="M8 5v3M8 10v.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                    <p>This calculator provides estimates only and should not be considered tax advice. Actual refund amounts depend on your complete tax return as assessed by SARS. Consult a registered tax practitioner for professional guidance. Built to complement the <strong>"Mastering the SARS ITR-DD Form"</strong> ebook by Michelle Evler-Scott.</p>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p>&copy; 2025 Phoenix Disability Tax. All rights reserved.</p>
+        </footer>
+    </div>
+
+<script>
+/* ═══════════════════════════════════════
+   Phoenix Disability Tax Calculator
+   Script — SA Tax Logic
+   ═══════════════════════════════════════ */
+
+// Tax Tables
+const TAX_TABLES = {
+    2026: {
+        // 2026 tax year (Mar 2025 - Feb 2026) — unchanged per SARS Budget Speech 12 March 2025
+        brackets: [
+            { threshold: 0, rate: 18, base: 0 },
+            { threshold: 237100, rate: 26, base: 42678 },
+            { threshold: 370500, rate: 31, base: 77362 },
+            { threshold: 512800, rate: 36, base: 121475 },
+            { threshold: 673000, rate: 39, base: 179147 },
+            { threshold: 857900, rate: 41, base: 251258 },
+            { threshold: 1817000, rate: 45, base: 644489 }
+        ],
+        rebates: { primary: 17235, secondary: 9444, tertiary: 3145 },
+        thresholds: { under65: 95750, '65to74': 148217, '75plus': 165689 },
+        medicalCredits: { main: 364, firstDep: 364, additionalDep: 246 }
+    },
+    2025: {
+        brackets: [
+            { threshold: 0, rate: 18, base: 0 },
+            { threshold: 237100, rate: 26, base: 42678 },
+            { threshold: 370500, rate: 31, base: 77362 },
+            { threshold: 512800, rate: 36, base: 121475 },
+            { threshold: 673000, rate: 39, base: 179147 },
+            { threshold: 857900, rate: 41, base: 251258 },
+            { threshold: 1817000, rate: 45, base: 644489 }
+        ],
+        rebates: { primary: 17235, secondary: 9444, tertiary: 3145 },
+        thresholds: { under65: 95750, '65to74': 148217, '75plus': 165689 },
+        medicalCredits: { main: 364, firstDep: 364, additionalDep: 246 }
+    },
+    2024: {
+        brackets: [
+            { threshold: 0, rate: 18, base: 0 },
+            { threshold: 237100, rate: 26, base: 42678 },
+            { threshold: 370500, rate: 31, base: 77362 },
+            { threshold: 512800, rate: 36, base: 121475 },
+            { threshold: 673000, rate: 39, base: 179147 },
+            { threshold: 857900, rate: 41, base: 251258 },
+            { threshold: 1817000, rate: 45, base: 644489 }
+        ],
+        rebates: { primary: 17235, secondary: 9444, tertiary: 3145 },
+        thresholds: { under65: 95750, '65to74': 148217, '75plus': 165689 },
+        medicalCredits: { main: 364, firstDep: 364, additionalDep: 246 }
+    }
+};
+
+// DOM Elements
+const els = {
+    taxYear: document.getElementById('taxYear'),
+    taxableIncome: document.getElementById('taxableIncome'),
+    taxPaid: document.getElementById('taxPaid'),
+    annualMedAid: document.getElementById('annualMedAid'),
+    medaidMembers: document.getElementById('medaidMembers'),
+    code4020: document.getElementById('code4020'),
+    code4034: document.getElementById('code4034'),
+    code4023: document.getElementById('code4023'),
+    calculateBtn: document.getElementById('calculateBtn'),
+    refundAmount: document.getElementById('refundAmount'),
+    refundNote: document.getElementById('refundNote'),
+    resultHero: document.getElementById('resultHero'),
+    section6A: document.getElementById('section6A'),
+    section6B: document.getElementById('section6B'),
+    totalCredits: document.getElementById('totalCredits'),
+    normalTax: document.getElementById('normalTax'),
+    taxAfterCredits: document.getElementById('taxAfterCredits'),
+    effectiveRate: document.getElementById('effectiveRate'),
+    breakdownToggle: document.getElementById('breakdownToggle'),
+    breakdownContent: document.getElementById('breakdownContent'),
+    breakdownList: document.getElementById('breakdownList'),
+    normalRefund: document.getElementById('normalRefund'),
+    disabledRefund: document.getElementById('disabledRefund'),
+    refundDifference: document.getElementById('refundDifference')
+};
+
+// Utilities
+function parseAmount(str) {
+    if (!str) return 0;
+    return parseFloat(str.replace(/[^0-9.]/g, '')) || 0;
+}
+
+function formatCurrency(amount) {
+    var abs = Math.abs(amount);
+    var formatted = abs.toLocaleString('en-ZA', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    return (amount < 0 ? '- R ' : 'R ') + formatted;
+}
+
+function formatInputValue(input) {
+    var raw = input.value.replace(/[^0-9]/g, '');
+    if (!raw) { input.value = ''; return; }
+    var num = parseInt(raw, 10);
+    input.value = num.toLocaleString('en-ZA');
+}
+
+// Round to cents (2 decimal places) to match SARS accounting precision
+function roundCents(amount) {
+    return Math.round(amount * 100) / 100;
+}
+
+// Tax Calculation
+function calculateNormalTax(taxableIncome, year) {
+    var table = TAX_TABLES[year];
+    if (!table) return 0;
+    var brackets = table.brackets;
+    // Find the highest bracket threshold that the income exceeds
+    for (var i = brackets.length - 1; i >= 0; i--) {
+        if (taxableIncome > brackets[i].threshold) {
+            return brackets[i].base + (brackets[i].rate / 100) * (taxableIncome - brackets[i].threshold);
+        }
+    }
+    return 0;
+}
+
+function getRebate(ageGroup, year) {
+    var table = TAX_TABLES[year];
+    if (!table) return 0;
+    var rebate = table.rebates.primary;
+    if (ageGroup === '65to74') rebate += table.rebates.secondary;
+    else if (ageGroup === '75plus') rebate += table.rebates.secondary + table.rebates.tertiary;
+    return rebate;
+}
+
+function calculateSection6A(annualMedAid, dependants, year) {
+    var table = TAX_TABLES[year];
+    if (!table) return 0;
+    var credits = table.medicalCredits;
+    var monthlyCredit = credits.main;
+    if (dependants >= 1) monthlyCredit += credits.firstDep;
+    if (dependants >= 2) monthlyCredit += (dependants - 1) * credits.additionalDep;
+    return monthlyCredit * 12;
+}
+
+function calculateSection6B(annualMedAidFees, section6ACredit, code4020, code4034, code4023) {
+    var totalQualifyingExpenses = code4020 + code4034 + code4023;
+    var excessContributions = Math.max(0, annualMedAidFees - (3 * section6ACredit));
+    var totalForCredit = roundCents(totalQualifyingExpenses + excessContributions);
+    return roundCents(Math.max(0, totalForCredit * 0.333));
+}
+
+// Normal taxpayer AMTC (no disability): 25% × [(A - 4×MTC) + C - 7.5% of taxable income]
+function calculateSection6B_Normal(annualMedAidFees, section6ACredit, code4020, code4034, code4023, taxableIncome) {
+    var totalQualifyingExpenses = code4020 + code4034 + code4023;
+    // Step 1: 4 × MTC
+    var fourTimesMTC = 4 * section6ACredit;
+    // Step 2: Excess contributions = A - (4 × MTC)
+    var excessContributions = Math.max(0, annualMedAidFees - fourTimesMTC);
+    // Step 3: Excess + qualifying expenses
+    var subtotal = roundCents(excessContributions + totalQualifyingExpenses);
+    // Step 4: Less 7.5% of taxable income
+    var threshold = roundCents(taxableIncome * 0.075);
+    // Step 5: Amount subject to 25%
+    var amountForCredit = roundCents(subtotal - threshold);
+    // Step 6: 25% of excess (if positive)
+    return roundCents(Math.max(0, amountForCredit * 0.25));
+}
+
+function calculate() {
+    var year = parseInt(els.taxYear.value);
+    var checkedRadio = document.querySelector('input[name="ageGroup"]:checked');
+    var ageGroup = checkedRadio ? checkedRadio.value : 'under65';
+    var taxableIncome = parseAmount(els.taxableIncome.value);
+    var taxPaid = parseAmount(els.taxPaid.value);
+    var annualMedAid = parseAmount(els.annualMedAid.value);
+    var totalMembers = parseInt(els.medaidMembers.value) || 1;
+    var dependants = Math.max(0, totalMembers - 1); // subtract main member
+    var code4020 = parseAmount(els.code4020.value);
+    var code4034 = parseAmount(els.code4034.value);
+    var code4023 = parseAmount(els.code4023.value);
+
+    // Step 1: Normal tax
+    var normalTax = roundCents(calculateNormalTax(taxableIncome, year));
+
+    // Step 2: Rebates
+    var rebate = getRebate(ageGroup, year);
+    var taxAfterRebate = roundCents(Math.max(0, normalTax - rebate));
+
+    // Step 3: Section 6A
+    var section6A = calculateSection6A(annualMedAid, dependants, year);
+
+    // Step 4: Section 6B
+    var annualMedAidFees = annualMedAid;
+    var section6B = calculateSection6B(annualMedAidFees, section6A, code4020, code4034, code4023);
+
+    // Step 5: Total credits
+    var totalCredits = roundCents(section6A + section6B);
+
+    // Step 6: Tax after credits
+    var taxAfterCredits = roundCents(Math.max(0, taxAfterRebate - totalCredits));
+
+    // Step 7: Refund
+    var refund = roundCents(taxPaid - taxAfterCredits);
+
+    // Step 8: Effective rate
+    var effectiveRate = taxableIncome > 0 ? (taxAfterCredits / taxableIncome * 100) : 0;
+
+    // Step 9: Normal taxpayer comparison (no disability)
+    var normalSection6B = calculateSection6B_Normal(annualMedAidFees, section6A, code4020, code4034, code4023, taxableIncome);
+    var normalTotalCredits = roundCents(section6A + normalSection6B);
+    var normalTaxAfterCredits = roundCents(Math.max(0, taxAfterRebate - normalTotalCredits));
+    var normalRefund = roundCents(taxPaid - normalTaxAfterCredits);
+    var refundDifference = roundCents(refund - normalRefund);
+
+    // Update UI
+    els.refundAmount.textContent = formatCurrency(refund);
+    els.refundAmount.className = 'hero-amount ' + (refund > 0 ? 'positive' : refund < 0 ? 'negative' : 'zero');
+
+    if (refund > 0) {
+        els.refundNote.textContent = 'You may be entitled to a refund from SARS';
+    } else if (refund < 0) {
+        els.refundNote.textContent = 'You may owe SARS ' + formatCurrency(Math.abs(refund));
+    } else {
+        els.refundNote.textContent = 'No refund or amount owing estimated';
+    }
+
+    els.section6A.textContent = formatCurrency(section6A);
+    els.section6B.textContent = formatCurrency(section6B);
+    els.totalCredits.textContent = formatCurrency(totalCredits);
+    els.normalTax.textContent = formatCurrency(normalTax);
+    els.taxAfterCredits.textContent = formatCurrency(taxAfterCredits);
+    els.effectiveRate.textContent = effectiveRate.toFixed(1) + '%';
+
+    // Update comparison card
+    els.normalRefund.textContent = formatCurrency(normalRefund);
+    els.disabledRefund.textContent = formatCurrency(refund);
+    els.refundDifference.textContent = formatCurrency(refundDifference);
+
+    // Build breakdown
+    var excess = Math.max(0, annualMedAidFees - (3 * section6A));
+    var totalFor6B = code4020 + code4034 + code4023 + excess;
+
+    var rows = [];
+    rows.push({ type: 'header', text: 'Tax Calculation' });
+    rows.push({ label: 'Taxable Income', value: formatCurrency(taxableIncome) });
+    rows.push({ label: 'Normal Tax on Income', value: formatCurrency(normalTax) });
+    var rebateLabel = ageGroup === 'under65' ? 'Primary' : ageGroup === '65to74' ? 'Primary + Secondary' : 'Primary + Secondary + Tertiary';
+    rows.push({ label: 'Less: Rebates (' + rebateLabel + ')', value: '- ' + formatCurrency(rebate) });
+    rows.push({ label: 'Tax After Rebates', value: formatCurrency(taxAfterRebate), bold: true });
+
+    rows.push({ type: 'header', text: 'Medical Tax Credits' });
+    rows.push({ label: 'Section 6A (Medical Aid Credits)', value: formatCurrency(section6A) });
+    rows.push({ label: 'Section 6B (Disability + Excess)', value: formatCurrency(section6B) });
+    rows.push({ label: 'Total Medical Tax Credits', value: formatCurrency(totalCredits), bold: true });
+
+    rows.push({ type: 'header', text: 'Section 6B Detail' });
+    rows.push({ label: 'Annual Medical Aid Contributions', value: formatCurrency(annualMedAidFees) });
+    rows.push({ label: 'Less: 3 × Section 6A Credit (disability)', value: '- ' + formatCurrency(3 * section6A) });
+    rows.push({ label: 'Excess Medical Aid Contributions', value: formatCurrency(excess) });
+    rows.push({ label: 'Code 4020 — Medical Aid Shortfalls', value: formatCurrency(code4020) });
+    rows.push({ label: 'Code 4034 — Out-of-Pocket Medical', value: formatCurrency(code4034) });
+    rows.push({ label: 'Code 4023 — Disability Expenses', value: formatCurrency(code4023) });
+    rows.push({ label: 'Total Qualifying Amount', value: formatCurrency(totalFor6B) });
+    rows.push({ label: '× 33.3%', value: formatCurrency(totalFor6B * 0.333), bold: true });
+
+    // Normal taxpayer comparison in breakdown
+    var normalExcess4x = Math.max(0, annualMedAidFees - (4 * section6A));
+    var normalSubtotal = roundCents(normalExcess4x + (code4020 + code4034 + code4023));
+    var normalThreshold = roundCents(taxableIncome * 0.075);
+    var normalAmountForCredit = roundCents(normalSubtotal - normalThreshold);
+    var normalAMTC = roundCents(Math.max(0, normalAmountForCredit * 0.25));
+
+    rows.push({ type: 'header', text: 'Comparison: Normal Taxpayer AMTC (No Disability)' });
+    rows.push({ label: '4 × Section 6A Credit', value: formatCurrency(4 * section6A) });
+    rows.push({ label: 'Excess Contributions (A − 4×MTC)', value: formatCurrency(normalExcess4x) });
+    rows.push({ label: 'Plus: Qualifying Expenses (C)', value: formatCurrency(code4020 + code4034 + code4023) });
+    rows.push({ label: 'Subtotal', value: formatCurrency(normalSubtotal) });
+    rows.push({ label: 'Less: 7.5% of Taxable Income', value: '- ' + formatCurrency(normalThreshold) });
+    rows.push({ label: 'Amount Subject to 25%', value: formatCurrency(Math.max(0, normalAmountForCredit)) });
+    rows.push({ label: 'Normal AMTC (× 25%)', value: formatCurrency(normalAMTC), bold: true });
+
+    rows.push({ type: 'header', text: 'Final Assessment (Disability)' });
+    rows.push({ label: 'Tax After All Credits', value: formatCurrency(taxAfterCredits) });
+    rows.push({ label: 'Tax Already Paid (PAYE)', value: formatCurrency(taxPaid) });
+    rows.push({ label: 'Effective Tax Rate', value: effectiveRate.toFixed(1) + '%' });
+    rows.push({ label: refund >= 0 ? 'Estimated Refund' : 'Estimated Amount Owing', value: formatCurrency(Math.abs(refund)), total: true });
+
+    var html = '';
+    for (var i = 0; i < rows.length; i++) {
+        var row = rows[i];
+        if (row.type === 'header') {
+            html += '<div class="bd-section-header">' + row.text + '</div>';
+        } else if (row.total) {
+            html += '<div class="bd-row bd-total"><span class="bd-row-label">' + row.label + '</span><span class="bd-row-value">' + row.value + '</span></div>';
+        } else {
+            var style = row.bold ? ' style="font-weight:700;color:var(--grey-900)"' : '';
+            html += '<div class="bd-row"><span class="bd-row-label">' + row.label + '</span><span class="bd-row-value"' + style + '>' + row.value + '</span></div>';
+        }
+    }
+    els.breakdownList.innerHTML = html;
+}
+
+// Event Listeners
+// Format currency inputs
+var currencyInputs = [els.taxableIncome, els.taxPaid, els.annualMedAid, els.code4020, els.code4034, els.code4023];
+for (var i = 0; i < currencyInputs.length; i++) {
+    (function(input) {
+        input.addEventListener('input', function() { formatInputValue(input); });
+        input.addEventListener('blur', function() { formatInputValue(input); });
+    })(currencyInputs[i]);
+}
+
+// Counter buttons
+var counterBtns = document.querySelectorAll('.counter-btn');
+for (var i = 0; i < counterBtns.length; i++) {
+    (function(btn) {
+        btn.addEventListener('click', function() {
+            var target = document.getElementById(btn.getAttribute('data-target'));
+            var current = parseInt(target.value) || 0;
+            var action = btn.getAttribute('data-action');
+            if (action === 'increase') target.value = Math.min(current + 1, 20);
+            else target.value = Math.max(current - 1, parseInt(target.min) || 0);
+        });
+    })(counterBtns[i]);
+}
+
+// Radio buttons - manual selected class toggle
+var radioOptions = document.querySelectorAll('.radio-option');
+for (var i = 0; i < radioOptions.length; i++) {
+    (function(option) {
+        option.addEventListener('click', function() {
+            var allOptions = document.querySelectorAll('.radio-option');
+            for (var j = 0; j < allOptions.length; j++) {
+                allOptions[j].classList.remove('selected');
+            }
+            option.classList.add('selected');
+            var radio = option.querySelector('input[type="radio"]');
+            radio.checked = true;
+        });
+    })(radioOptions[i]);
+}
+
+// Calculate button
+els.calculateBtn.addEventListener('click', calculate);
+
+// Breakdown toggle
+els.breakdownToggle.addEventListener('click', function() {
+    els.breakdownToggle.classList.toggle('active');
+    els.breakdownContent.classList.toggle('open');
+});
+
+// Enter key triggers calculation
+var allInputs = document.querySelectorAll('input[type="text"], input[type="number"]');
+for (var i = 0; i < allInputs.length; i++) {
+    (function(input) {
+        input.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') { e.preventDefault(); calculate(); }
+        });
+    })(allInputs[i]);
+}
+
+// Tax year and age changes
+els.taxYear.addEventListener('change', calculate);
+var ageRadios = document.querySelectorAll('input[name="ageGroup"]');
+for (var i = 0; i < ageRadios.length; i++) {
+    ageRadios[i].addEventListener('change', calculate);
+}
+</script>
+</body>
+</html>
